@@ -13,6 +13,33 @@ import {
 import { useEffect, useState } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
 
+const CountdownTimer = () => {
+  const [timeLeft, setTimeLeft] = useState(14 * 60 + 59);
+
+  useEffect(() => {
+    if (timeLeft <= 0) return;
+
+    const intervalId = setInterval(() => {
+      setTimeLeft(timeLeft - 1);
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [timeLeft]);
+
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  return (
+    <div className="mb-4 w-full max-w-md rounded-md bg-red-100 p-3 text-center">
+      <p className="text-lg font-bold text-green-800">
+        Consulta gratuita disponível por apenas: {String(minutes).padStart(2, '0')}:
+        {String(seconds).padStart(2, '0')}
+      </p>
+    </div>
+  );
+};
+
+
 export default function LandingPage() {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
@@ -53,6 +80,8 @@ export default function LandingPage() {
           className="h-auto w-full"
           priority
         />
+        
+        <CountdownTimer />
 
         <p className="text-base text-black md:text-lg">
           <strong className="text-red-500">Atenção:</strong> Oferecemos apenas{' '}
