@@ -30,8 +30,8 @@ const CountdownTimer = () => {
   const seconds = timeLeft % 60;
 
   return (
-    <div className="mb-4 w-full max-w-md rounded-md bg-red-100 p-3 text-center">
-      <p className="text-lg font-bold text-green-800">
+    <div className="mb-4 w-full max-w-md rounded-md bg-red-600 p-3 text-center">
+      <p className="text-lg font-bold text-white">
         Consulta gratuita disponível por apenas: {String(minutes).padStart(2, '0')}:
         {String(seconds).padStart(2, '0')}
       </p>
