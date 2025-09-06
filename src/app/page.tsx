@@ -31,7 +31,7 @@ const CountdownTimer = () => {
 
   return (
     <div className="mb-4 w-full max-w-md rounded-md bg-red-600 p-2 text-center">
-      <p className="text-base font-bold text-white">
+      <p className="text-sm font-bold text-white md:text-base">
         Consulta gratuita disponível por apenas: {String(minutes).padStart(2, '0')}:
         {String(seconds).padStart(2, '0')}
       </p>
