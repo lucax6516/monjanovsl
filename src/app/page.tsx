@@ -72,6 +72,8 @@ export default function LandingPage() {
           data-ai-hint="logo"
         />
 
+        <CountdownTimer />
+
         <Image
           src="/inicial.webp"
           alt="Anúncio do Mounjaro de Pobre: Elimine até 10kg de gordura em 30 dias com essa nova receita"
@@ -80,8 +82,6 @@ export default function LandingPage() {
           className="h-auto w-full"
           priority
         />
-        
-        <CountdownTimer />
 
         <p className="text-base text-black md:text-lg">
           <strong className="text-red-500">Atenção:</strong> Oferecemos apenas{' '}
